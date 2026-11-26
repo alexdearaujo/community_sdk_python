@@ -21,6 +21,7 @@ from generation import (
     docs_rendering,
     error_package,
     fixup,
+    follow_up,
     parity,
     wrapper_generation,
 )
@@ -1205,3 +1206,7 @@ if __name__ == "__main__":
 
     with restored_on_failure(GENERATED_PATHS):
         generate_modular_sdk(args.local_repo, args.schema_ref)
+
+    # Outside restored_on_failure: a failed gate must not undo the regeneration.
+    if not follow_up.run(api_surface.recorded_at("HEAD"), api_surface.read()):
+        sys.exit(1)

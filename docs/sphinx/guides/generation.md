@@ -65,11 +65,10 @@ A failed workflow run means that the new schema breaks generation. To
 reproduce the failure, run `uv run poe sync-schema`. Then fix the generator.
 
 > [!WARNING]
-> `uv run poe generate` does not write release notes. If a run changes the API
-> surface, the run is not done until you update
-> [`CHANGELOG.md`](https://github.com/kentik/community_sdk_python/blob/main/CHANGELOG.md). In that case, the run
-> prints a `⚠️ API SURFACE CHANGED` alert. See
-> "Update the release notes after every regeneration" below.
+> If a run changes the API surface, the run writes a generated block in
+> [`CHANGELOG.md`](https://github.com/kentik/community_sdk_python/blob/main/CHANGELOG.md)
+> and runs the follow-up gates. It prints a `⚠️ API SURFACE CHANGED` alert first. See
+> "Follow-up steps after a regeneration" below.
 
 [`scripts/generate_sdk.py`](https://github.com/kentik/community_sdk_python/blob/main/scripts/generate_sdk.py)
 is the entrypoint.
@@ -189,12 +188,10 @@ uv run poe test          # full mocked suite (no network)
 uv run poe test-e2e      # opt-in: live API tests (needs .env)
 ```
 
-## Update the release notes after every regeneration
+## Follow-up steps after a regeneration
 
-This step is required. Do it every time you run `uv run poe generate`, with a local
-schema or with the schema from GitHub.
-
-`uv run poe generate` records the public API surface in
+Every `uv run poe generate` run, with a local schema or with the schema from
+GitHub, records the public API surface in
 [`api_surface.json`](https://github.com/kentik/community_sdk_python/blob/main/api_surface.json). The record holds every
 service, operation, model field, and enum value. It also holds the gRPC
 method that each operation calls and the error classes that each operation
@@ -202,11 +199,11 @@ raises. At the end of the run, the
 generator compares the new record with the record committed at `HEAD`. It
 then prints one of three messages:
 
-| Message at the end of the run | What it means | What you do |
+| Message at the end of the run | What it means | What happens next |
 | --- | --- | --- |
 | `API surface unchanged since HEAD.` | No caller can see a difference. | Nothing. |
-| `⚠️ API SURFACE CHANGED since HEAD` | Callers can see the changes listed under the alert. | Do all the steps below before you commit. |
-| `No api_surface.json is committed at HEAD` | There is no baseline to compare with. | Run `uv run poe release-notes --since <ref>` with an earlier ref. |
+| `⚠️ API SURFACE CHANGED since HEAD` | Callers can see the changes listed under the alert. | The follow-up steps run on their own. |
+| `No api_surface.json is committed at HEAD` | There is no baseline to compare with. | Nothing. Run `uv run poe release-notes --since <ref>` with an earlier ref. |
 
 This is the alert for the `kmeta` field rename in schema `e205184`:
 
@@ -226,21 +223,25 @@ This is the alert for the `kmeta` field rename in schema `e205184`:
 ========================================================================
 ```
 
-When you see the alert, do these steps:
+After the alert, `scripts/generation/follow_up.py` runs these steps in order:
 
-1. Open [`CHANGELOG.md`](https://github.com/kentik/community_sdk_python/blob/main/CHANGELOG.md) and find the `## Unreleased`
-   section.
-2. Write an entry for each change in the alert. Put each breaking change in
-   the "Breaking changes" table. Put each addition under "Added".
-3. In each breaking-change entry, use the exact name that the alert shows,
-   for example `ServiceNowConfig.credentialVaultId`. The check in the next
-   step looks for that name.
-4. Run `uv run poe check-changelog --since HEAD`. It fails and names each breaking
-   change that `CHANGELOG.md` does not mention.
-5. Run `uv run poe release-notes --since HEAD` to see the list that the release
-   will publish.
-6. Commit `api_surface.json`, the regenerated code, and `CHANGELOG.md`
-   together.
+1. It writes the surface changes into a generated block at the top of the
+   `## Unreleased` section of
+   [`CHANGELOG.md`](https://github.com/kentik/community_sdk_python/blob/main/CHANGELOG.md).
+   Each run replaces the block, so it always matches the diff against `HEAD`.
+2. `uv run poe lint`.
+3. `uv run poe check-changelog --since HEAD`. The generated block names every
+   breaking change, so this check passes.
+4. `uv run poe docs-build`.
+5. `uv run poe test`.
+6. `uv run poe typecheck`.
+7. `uv run poe impact-report --no-checks`.
+
+The output of each step goes to `reports/follow-up/<step>.log`. A failed step
+makes the run exit with status 1 and names the step, but the regenerated files
+stay in place. The steps never commit. Review the result, rewrite the generated
+block as prose before a release if you want to, then commit `api_surface.json`,
+the regenerated code, and `CHANGELOG.md` together.
 
 ### What counts as a breaking change
 
