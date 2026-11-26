@@ -140,7 +140,7 @@ class FlowTagServiceWrapper:
             )
 
     def get(
-        self, *, api_config_override: Optional[APIConfig] = None, flowTagid: str
+        self, *, api_config_override: Optional[APIConfig] = None, id: str
     ) -> rest_models.GetFlowTagResponse:
         """
         Get flow tag configuration.
@@ -153,7 +153,7 @@ class FlowTagServiceWrapper:
                     f"gRPC proto modules for flow_tag service failed to import: {self._grpc_import_error_1!r}"
                 ) from self._grpc_import_error_1
             _req = build_grpc_request(
-                self._grpc_pb2_1.GetFlowTagRequest, None, {"id": flowTagid}
+                self._grpc_pb2_1.GetFlowTagRequest, None, {"id": id}
             )
             _resp, _rate_limit = call_grpc(
                 self._grpc_stub_1.GetFlowTag,
@@ -172,7 +172,7 @@ class FlowTagServiceWrapper:
             rest_transport = cast(RestTransport, self._transport)
             return RestFlowTagModule1.GetFlowTag(
                 api_config_override=api_config_override or rest_transport.api_config,
-                flowTagid=flowTagid,
+                id=id,
             )
         else:
             raise TypeError(
@@ -183,7 +183,7 @@ class FlowTagServiceWrapper:
         self,
         *,
         api_config_override: Optional[APIConfig] = None,
-        flowTagid: str,
+        id: str,
         data: rest_models.FlowTagServiceUpdateFlowTagBody,
     ) -> rest_models.UpdateFlowTagResponse:
         """
@@ -199,7 +199,7 @@ class FlowTagServiceWrapper:
             _req = build_grpc_request(
                 self._grpc_pb2_1.UpdateFlowTagRequest,
                 data.model_dump(by_alias=True, exclude_unset=True),
-                {"flow_tag.id": flowTagid},
+                {"tag.id": id},
             )
             _resp, _rate_limit = call_grpc(
                 self._grpc_stub_1.UpdateFlowTag,
@@ -218,7 +218,7 @@ class FlowTagServiceWrapper:
             rest_transport = cast(RestTransport, self._transport)
             return RestFlowTagModule1.UpdateFlowTag(
                 api_config_override=api_config_override or rest_transport.api_config,
-                flowTagid=flowTagid,
+                id=id,
                 data=data,
             )
         else:
@@ -227,7 +227,7 @@ class FlowTagServiceWrapper:
             )
 
     def delete(
-        self, *, api_config_override: Optional[APIConfig] = None, flowTagid: str
+        self, *, api_config_override: Optional[APIConfig] = None, id: str
     ) -> rest_models.DeleteFlowTagResponse:
         """
         Delete flow tag configuration.
@@ -240,7 +240,7 @@ class FlowTagServiceWrapper:
                     f"gRPC proto modules for flow_tag service failed to import: {self._grpc_import_error_1!r}"
                 ) from self._grpc_import_error_1
             _req = build_grpc_request(
-                self._grpc_pb2_1.DeleteFlowTagRequest, None, {"id": flowTagid}
+                self._grpc_pb2_1.DeleteFlowTagRequest, None, {"id": id}
             )
             _resp, _rate_limit = call_grpc(
                 self._grpc_stub_1.DeleteFlowTag,
@@ -259,7 +259,7 @@ class FlowTagServiceWrapper:
             rest_transport = cast(RestTransport, self._transport)
             return RestFlowTagModule1.DeleteFlowTag(
                 api_config_override=api_config_override or rest_transport.api_config,
-                flowTagid=flowTagid,
+                id=id,
             )
         else:
             raise TypeError(

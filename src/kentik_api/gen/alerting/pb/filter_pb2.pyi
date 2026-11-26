@@ -9,6 +9,8 @@ from google.protobuf import message as _message
 from google.protobuf.internal import containers as _containers
 from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 
+from kentik_api.gen.interface.pb import interface_pb2 as _interface_pb2
+
 DESCRIPTOR: _descriptor.FileDescriptor
 
 class NetworkScope(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
@@ -82,50 +84,74 @@ class SubjectPredicates(_message.Message):
         "device_id",
         "device_name",
         "device_labels",
+        "device_tags",
         "site_id",
         "site_name",
         "interface_id",
         "interface_index",
         "interface_name",
         "interface_description",
+        "interface_connectivity_type",
+        "interface_network_boundary",
+        "interface_provider",
         "ip_address",
         "mac_address",
+        "asn",
     )
     DEVICE_ID_FIELD_NUMBER: _ClassVar[int]
     DEVICE_NAME_FIELD_NUMBER: _ClassVar[int]
     DEVICE_LABELS_FIELD_NUMBER: _ClassVar[int]
+    DEVICE_TAGS_FIELD_NUMBER: _ClassVar[int]
     SITE_ID_FIELD_NUMBER: _ClassVar[int]
     SITE_NAME_FIELD_NUMBER: _ClassVar[int]
     INTERFACE_ID_FIELD_NUMBER: _ClassVar[int]
     INTERFACE_INDEX_FIELD_NUMBER: _ClassVar[int]
     INTERFACE_NAME_FIELD_NUMBER: _ClassVar[int]
     INTERFACE_DESCRIPTION_FIELD_NUMBER: _ClassVar[int]
+    INTERFACE_CONNECTIVITY_TYPE_FIELD_NUMBER: _ClassVar[int]
+    INTERFACE_NETWORK_BOUNDARY_FIELD_NUMBER: _ClassVar[int]
+    INTERFACE_PROVIDER_FIELD_NUMBER: _ClassVar[int]
     IP_ADDRESS_FIELD_NUMBER: _ClassVar[int]
     MAC_ADDRESS_FIELD_NUMBER: _ClassVar[int]
+    ASN_FIELD_NUMBER: _ClassVar[int]
     device_id: IdentityPredicate
     device_name: StringPredicate
     device_labels: LabelPredicate
+    device_tags: _containers.RepeatedCompositeFieldContainer[TagPredicate]
     site_id: IdentityPredicate
     site_name: StringPredicate
     interface_id: IdentityPredicate
     interface_index: StringPredicate
     interface_name: StringPredicate
     interface_description: StringPredicate
+    interface_connectivity_type: ConnectivityTypePredicate
+    interface_network_boundary: NetworkBoundaryPredicate
+    interface_provider: StringPredicate
     ip_address: IpPredicate
     mac_address: StringPredicate
+    asn: AsnPredicate
     def __init__(
         self,
         device_id: _Optional[_Union[IdentityPredicate, _Mapping]] = ...,
         device_name: _Optional[_Union[StringPredicate, _Mapping]] = ...,
         device_labels: _Optional[_Union[LabelPredicate, _Mapping]] = ...,
+        device_tags: _Optional[_Iterable[_Union[TagPredicate, _Mapping]]] = ...,
         site_id: _Optional[_Union[IdentityPredicate, _Mapping]] = ...,
         site_name: _Optional[_Union[StringPredicate, _Mapping]] = ...,
         interface_id: _Optional[_Union[IdentityPredicate, _Mapping]] = ...,
         interface_index: _Optional[_Union[StringPredicate, _Mapping]] = ...,
         interface_name: _Optional[_Union[StringPredicate, _Mapping]] = ...,
         interface_description: _Optional[_Union[StringPredicate, _Mapping]] = ...,
+        interface_connectivity_type: _Optional[
+            _Union[ConnectivityTypePredicate, _Mapping]
+        ] = ...,
+        interface_network_boundary: _Optional[
+            _Union[NetworkBoundaryPredicate, _Mapping]
+        ] = ...,
+        interface_provider: _Optional[_Union[StringPredicate, _Mapping]] = ...,
         ip_address: _Optional[_Union[IpPredicate, _Mapping]] = ...,
         mac_address: _Optional[_Union[StringPredicate, _Mapping]] = ...,
+        asn: _Optional[_Union[AsnPredicate, _Mapping]] = ...,
     ) -> None: ...
 
 class IdentityPredicate(_message.Message):
@@ -195,6 +221,7 @@ class LabelPredicate(_message.Message):
 
 class TagPredicate(_message.Message):
     __slots__ = ("key", "value")
+    NOT_FIELD_NUMBER: _ClassVar[int]
     KEY_FIELD_NUMBER: _ClassVar[int]
     VALUE_FIELD_NUMBER: _ClassVar[int]
     key: StringPredicate
@@ -203,7 +230,70 @@ class TagPredicate(_message.Message):
         self,
         key: _Optional[_Union[StringPredicate, _Mapping]] = ...,
         value: _Optional[_Union[StringPredicate, _Mapping]] = ...,
+        **kwargs,
     ) -> None: ...
+
+class ConnectivityTypePredicate(_message.Message):
+    __slots__ = ("equals",)
+    class ConnectivityTypeList(_message.Message):
+        __slots__ = ("values",)
+        VALUES_FIELD_NUMBER: _ClassVar[int]
+        values: _containers.RepeatedScalarFieldContainer[
+            _interface_pb2.ConnectivityType
+        ]
+        def __init__(
+            self,
+            values: _Optional[
+                _Iterable[_Union[_interface_pb2.ConnectivityType, str]]
+            ] = ...,
+        ) -> None: ...
+
+    NOT_FIELD_NUMBER: _ClassVar[int]
+    EQUALS_FIELD_NUMBER: _ClassVar[int]
+    IN_FIELD_NUMBER: _ClassVar[int]
+    equals: _interface_pb2.ConnectivityType
+    def __init__(
+        self,
+        equals: _Optional[_Union[_interface_pb2.ConnectivityType, str]] = ...,
+        **kwargs,
+    ) -> None: ...
+
+class NetworkBoundaryPredicate(_message.Message):
+    __slots__ = ("equals",)
+    class NetworkBoundaryList(_message.Message):
+        __slots__ = ("values",)
+        VALUES_FIELD_NUMBER: _ClassVar[int]
+        values: _containers.RepeatedScalarFieldContainer[_interface_pb2.NetworkBoundary]
+        def __init__(
+            self,
+            values: _Optional[
+                _Iterable[_Union[_interface_pb2.NetworkBoundary, str]]
+            ] = ...,
+        ) -> None: ...
+
+    NOT_FIELD_NUMBER: _ClassVar[int]
+    EQUALS_FIELD_NUMBER: _ClassVar[int]
+    IN_FIELD_NUMBER: _ClassVar[int]
+    equals: _interface_pb2.NetworkBoundary
+    def __init__(
+        self,
+        equals: _Optional[_Union[_interface_pb2.NetworkBoundary, str]] = ...,
+        **kwargs,
+    ) -> None: ...
+
+class AsnPredicate(_message.Message):
+    __slots__ = ("equals",)
+    class AsnList(_message.Message):
+        __slots__ = ("values",)
+        VALUES_FIELD_NUMBER: _ClassVar[int]
+        values: _containers.RepeatedScalarFieldContainer[int]
+        def __init__(self, values: _Optional[_Iterable[int]] = ...) -> None: ...
+
+    NOT_FIELD_NUMBER: _ClassVar[int]
+    EQUALS_FIELD_NUMBER: _ClassVar[int]
+    IN_FIELD_NUMBER: _ClassVar[int]
+    equals: int
+    def __init__(self, equals: _Optional[int] = ..., **kwargs) -> None: ...
 
 class IpPredicate(_message.Message):
     __slots__ = ("equals", "within", "within_any")

@@ -962,6 +962,8 @@
         "AlertSilenceNotificationsServiceReplaceBody",
         "AlertSilenceNotificationsServiceReplaceResponse",
         "AlertState",
+        "AsnPredicate",
+        "AsnPredicateAsnList",
         "AttributeFilter",
         "AttributeFilterStringArray",
         "BaselineConditionDeltaType",
@@ -974,6 +976,9 @@
         "ConditionsRatioCondition",
         "ConditionsStaticCondition",
         "ConditionsTopKeysCondition",
+        "ConnectivityType",
+        "ConnectivityTypePredicate",
+        "ConnectivityTypePredicateConnectivityTypeList",
         "ContextFilter",
         "ContextFilterConjunction",
         "EventPolicyLevelSettings",
@@ -1040,6 +1045,9 @@
         "MitigationsServiceGetResponse",
         "MitigationsServiceListResponse",
         "MultiAttributeFilter",
+        "NetworkBoundary",
+        "NetworkBoundaryPredicate",
+        "NetworkBoundaryPredicateNetworkBoundaryList",
         "NetworkScope",
         "NmsActivateOrClearConditions",
         "NmsCondition",
@@ -1117,6 +1125,7 @@
         "TCPFlagsFormula",
         "TCPFlagsPredicate",
         "TCPFlagsPredicateGroup",
+        "TagPredicate",
         "TimeRange",
         "TimestampSetting",
         "TopKeysConditionTopKeysEvent",
@@ -1624,6 +1633,26 @@
             "required": false
           }
         },
+        "AsnPredicate": {
+          "not_": {
+            "type": "Optional[bool]",
+            "required": false
+          },
+          "equals": {
+            "type": "Optional[int]",
+            "required": false
+          },
+          "in_": {
+            "type": "Optional[AsnPredicateAsnList]",
+            "required": false
+          }
+        },
+        "AsnPredicateAsnList": {
+          "values": {
+            "type": "Optional[List[int]]",
+            "required": false
+          }
+        },
         "AttributeFilter": {
           "not_": {
             "type": "Optional[bool]",
@@ -1800,6 +1829,26 @@
           "count": {
             "type": "str",
             "required": true
+          }
+        },
+        "ConnectivityTypePredicate": {
+          "not_": {
+            "type": "Optional[bool]",
+            "required": false
+          },
+          "equals": {
+            "type": "Optional[ConnectivityType]",
+            "required": false
+          },
+          "in_": {
+            "type": "Optional[ConnectivityTypePredicateConnectivityTypeList]",
+            "required": false
+          }
+        },
+        "ConnectivityTypePredicateConnectivityTypeList": {
+          "values": {
+            "type": "Optional[List[Optional[ConnectivityType]]]",
+            "required": false
           }
         },
         "ContextFilter": {
@@ -2666,6 +2715,26 @@
             "required": false
           }
         },
+        "NetworkBoundaryPredicate": {
+          "not_": {
+            "type": "Optional[bool]",
+            "required": false
+          },
+          "equals": {
+            "type": "Optional[NetworkBoundary]",
+            "required": false
+          },
+          "in_": {
+            "type": "Optional[NetworkBoundaryPredicateNetworkBoundaryList]",
+            "required": false
+          }
+        },
+        "NetworkBoundaryPredicateNetworkBoundaryList": {
+          "values": {
+            "type": "Optional[List[Optional[NetworkBoundary]]]",
+            "required": false
+          }
+        },
         "NmsActivateOrClearConditions": {
           "connector": {
             "type": "Optional[NmsConditionConnector]",
@@ -3359,6 +3428,10 @@
             "type": "Optional[LabelPredicate]",
             "required": false
           },
+          "deviceTags": {
+            "type": "Optional[List[Optional[TagPredicate]]]",
+            "required": false
+          },
           "siteId": {
             "type": "Optional[IdentityPredicate]",
             "required": false
@@ -3383,12 +3456,28 @@
             "type": "Optional[StringPredicate]",
             "required": false
           },
+          "interfaceConnectivityType": {
+            "type": "Optional[ConnectivityTypePredicate]",
+            "required": false
+          },
+          "interfaceNetworkBoundary": {
+            "type": "Optional[NetworkBoundaryPredicate]",
+            "required": false
+          },
+          "interfaceProvider": {
+            "type": "Optional[StringPredicate]",
+            "required": false
+          },
           "ipAddress": {
             "type": "Optional[IpPredicate]",
             "required": false
           },
           "macAddress": {
             "type": "Optional[StringPredicate]",
+            "required": false
+          },
+          "asn": {
+            "type": "Optional[AsnPredicate]",
             "required": false
           }
         },
@@ -3553,6 +3642,20 @@
             "required": false
           }
         },
+        "TagPredicate": {
+          "not_": {
+            "type": "Optional[bool]",
+            "required": false
+          },
+          "key": {
+            "type": "Optional[StringPredicate]",
+            "required": false
+          },
+          "value": {
+            "type": "Optional[StringPredicate]",
+            "required": false
+          }
+        },
         "TimeRange": {
           "start": {
             "type": "Optional[str]",
@@ -3633,6 +3736,30 @@
           "BITWISE_OP_NONE",
           "BITWISE_OP_ALL",
           "BITWISE_OP_NOT_ALL"
+        ],
+        "ConnectivityType": [
+          "CONNECTIVITY_TYPE_UNSPECIFIED",
+          "CONNECTIVITY_TYPE_AGGREGATION_INTERCONNECT",
+          "CONNECTIVITY_TYPE_AVAILABLE",
+          "CONNECTIVITY_TYPE_BACKBONE",
+          "CONNECTIVITY_TYPE_CLOUD_INTERCONNECT",
+          "CONNECTIVITY_TYPE_CUSTOMER",
+          "CONNECTIVITY_TYPE_DATACENTER_FABRIC",
+          "CONNECTIVITY_TYPE_DATACENTER_INTERCONNECT",
+          "CONNECTIVITY_TYPE_EMBEDDED_CACHE",
+          "CONNECTIVITY_TYPE_FREE_PNI",
+          "CONNECTIVITY_TYPE_HOST",
+          "CONNECTIVITY_TYPE_IX",
+          "CONNECTIVITY_TYPE_OTHER",
+          "CONNECTIVITY_TYPE_PAID_PNI",
+          "CONNECTIVITY_TYPE_RESERVED",
+          "CONNECTIVITY_TYPE_TRANSIT",
+          "CONNECTIVITY_TYPE_VIRTUAL_CROSS_CONNECT",
+          "CONNECTIVITY_TYPE_IPX_INTERCONNECT",
+          "CONNECTIVITY_TYPE_SIP_INTERCONNECT",
+          "CONNECTIVITY_TYPE_DDOS_EXT",
+          "CONNECTIVITY_TYPE_DDOS_INT",
+          "CONNECTIVITY_TYPE_MGT"
         ],
         "EventPolicySettingsEventType": [
           "EVENT_TYPE_UNSPECIFIED",
@@ -3757,6 +3884,13 @@
           "MITIGATION_USER_ACTION_SKIP_WAIT",
           "MITIGATION_USER_ACTION_RETRY",
           "MITIGATION_USER_ACTION_ACK"
+        ],
+        "NetworkBoundary": [
+          "NETWORK_BOUNDARY_UNSPECIFIED",
+          "NETWORK_BOUNDARY_AUTO",
+          "NETWORK_BOUNDARY_INTERNAL",
+          "NETWORK_BOUNDARY_EXTERNAL",
+          "NETWORK_BOUNDARY_NONE"
         ],
         "NetworkScope": [
           "NETWORK_SCOPE_UNSPECIFIED",
@@ -9422,17 +9556,17 @@
       "mounted": true,
       "rest_only": false,
       "operations": {
-        "DELETE /flow_tag/v202404alpha1/tag/{flowTagid}": {
+        "DELETE /flow_tag/v202404alpha1/tag/{id}": {
           "operation": "DeleteFlowTag",
           "method": "delete",
           "grpc": "FlowTagService/DeleteFlowTag",
           "status": 200,
           "required_params": [
-            "flowTagid"
+            "id"
           ],
           "params": {
             "api_config_override": "Optional[APIConfig]",
-            "flowTagid": "str"
+            "id": "str"
           },
           "returns": "DeleteFlowTagResponse",
           "error": "DeleteError",
@@ -9460,17 +9594,17 @@
             "default": "SearchUnexpectedError"
           }
         },
-        "GET /flow_tag/v202404alpha1/tag/{flowTagid}": {
+        "GET /flow_tag/v202404alpha1/tag/{id}": {
           "operation": "GetFlowTag",
           "method": "get",
           "grpc": "FlowTagService/GetFlowTag",
           "status": 200,
           "required_params": [
-            "flowTagid"
+            "id"
           ],
           "params": {
             "api_config_override": "Optional[APIConfig]",
-            "flowTagid": "str"
+            "id": "str"
           },
           "returns": "GetFlowTagResponse",
           "error": "GetError",
@@ -9496,18 +9630,18 @@
             "default": "CreateUnexpectedError"
           }
         },
-        "PUT /flow_tag/v202404alpha1/tag/{flowTagid}": {
+        "PUT /flow_tag/v202404alpha1/tag/{id}": {
           "operation": "UpdateFlowTag",
           "method": "update",
           "grpc": "FlowTagService/UpdateFlowTag",
           "status": 200,
           "required_params": [
             "data",
-            "flowTagid"
+            "id"
           ],
           "params": {
             "api_config_override": "Optional[APIConfig]",
-            "flowTagid": "str",
+            "id": "str",
             "data": "FlowTagServiceUpdateFlowTagBody"
           },
           "returns": "UpdateFlowTagResponse",
@@ -9683,7 +9817,7 @@
           }
         },
         "FlowTagServiceUpdateFlowTagBody": {
-          "flowTag": {
+          "tag": {
             "type": "Optional[Dict[str, Any]]",
             "required": false
           }

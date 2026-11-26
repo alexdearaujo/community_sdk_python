@@ -95,6 +95,8 @@ from .AlertSilenceNotificationsServiceReplaceResponse import (
     AlertSilenceNotificationsServiceReplaceResponse as AlertSilenceNotificationsServiceReplaceResponse,
 )
 from .AlertState import AlertState as AlertState
+from .AsnPredicate import AsnPredicate as AsnPredicate
+from .AsnPredicateAsnList import AsnPredicateAsnList as AsnPredicateAsnList
 from .AttributeFilter import AttributeFilter as AttributeFilter
 from .AttributeFilterStringArray import (
     AttributeFilterStringArray as AttributeFilterStringArray,
@@ -124,6 +126,13 @@ from .ConditionsStaticCondition import (
 )
 from .ConditionsTopKeysCondition import (
     ConditionsTopKeysCondition as ConditionsTopKeysCondition,
+)
+from .ConnectivityType import ConnectivityType as ConnectivityType
+from .ConnectivityTypePredicate import (
+    ConnectivityTypePredicate as ConnectivityTypePredicate,
+)
+from .ConnectivityTypePredicateConnectivityTypeList import (
+    ConnectivityTypePredicateConnectivityTypeList as ConnectivityTypePredicateConnectivityTypeList,
 )
 from .ContextFilter import ContextFilter as ContextFilter
 from .ContextFilterConjunction import (
@@ -253,6 +262,13 @@ from .MitigationTarget import MitigationTarget as MitigationTarget
 from .MitigationType import MitigationType as MitigationType
 from .MitigationUserAction import MitigationUserAction as MitigationUserAction
 from .MultiAttributeFilter import MultiAttributeFilter as MultiAttributeFilter
+from .NetworkBoundary import NetworkBoundary as NetworkBoundary
+from .NetworkBoundaryPredicate import (
+    NetworkBoundaryPredicate as NetworkBoundaryPredicate,
+)
+from .NetworkBoundaryPredicateNetworkBoundaryList import (
+    NetworkBoundaryPredicateNetworkBoundaryList as NetworkBoundaryPredicateNetworkBoundaryList,
+)
 from .NetworkScope import NetworkScope as NetworkScope
 from .NmsActivateOrClearConditions import (
     NmsActivateOrClearConditions as NmsActivateOrClearConditions,
@@ -388,6 +404,7 @@ from .SuppressionServiceReplaceBody import (
 from .SuppressionServiceReplaceResponse import (
     SuppressionServiceReplaceResponse as SuppressionServiceReplaceResponse,
 )
+from .TagPredicate import TagPredicate as TagPredicate
 from .TCPFlag import TCPFlag as TCPFlag
 from .TCPFlagsFormula import TCPFlagsFormula as TCPFlagsFormula
 from .TCPFlagsPredicate import TCPFlagsPredicate as TCPFlagsPredicate

@@ -1291,10 +1291,10 @@
         "default"
       ]
     },
-    "DELETE /flow_tag/v202404alpha1/tag/{flowTag.id}": {
+    "DELETE /flow_tag/v202404alpha1/tag/{id}": {
       "operation": "DeleteFlowTag",
       "params": [
-        "flowTag.id"
+        "id"
       ],
       "body": false,
       "responses": [
@@ -1302,10 +1302,10 @@
         "default"
       ]
     },
-    "GET /flow_tag/v202404alpha1/tag/{flowTag.id}": {
+    "GET /flow_tag/v202404alpha1/tag/{id}": {
       "operation": "GetFlowTag",
       "params": [
-        "flowTag.id"
+        "id"
       ],
       "body": false,
       "responses": [
@@ -1313,10 +1313,10 @@
         "default"
       ]
     },
-    "PUT /flow_tag/v202404alpha1/tag/{flowTag.id}": {
+    "PUT /flow_tag/v202404alpha1/tag/{id}": {
       "operation": "UpdateFlowTag",
       "params": [
-        "flowTag.id"
+        "id"
       ],
       "body": true,
       "responses": [

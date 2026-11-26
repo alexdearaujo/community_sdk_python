@@ -35,7 +35,7 @@ from kentik_api.gen.interface.pb import (
 )
 
 DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(
-    b'\n,kentik/alerting/context/v202602/filter.proto\x12\x1fkentik.alerting.context.v202602\x1a%kentik/core/v202303/annotations.proto\x1a.kentik/interface/v202108alpha1/interface.proto"\xa0\x02\n\rContextFilter\x12P\n\x0c\x63onjunctions\x18\x01 \x03(\x0b\x32:.kentik.alerting.context.v202602.ContextFilter.Conjunction\x1a\xbc\x01\n\x0b\x43onjunction\x12>\n\x07\x63lauses\x18\x01 \x03(\x0b\x32-.kentik.alerting.context.v202602.ScopedClause\x12U\n\x13producer_predicates\x18\x02 \x01(\x0b\x32\x33.kentik.alerting.context.v202602.ProducerPredicatesH\x00\x88\x01\x01\x42\x16\n\x14_producer_predicates"\xaf\x01\n\x0cScopedClause\x12W\n\rnetwork_scope\x18\x01 \x03(\x0e\x32-.kentik.alerting.context.v202602.NetworkScopeB\x11\xa2\xd8\x02\rNetwork Scope\x12\x46\n\npredicates\x18\x02 \x01(\x0b\x32\x32.kentik.alerting.context.v202602.SubjectPredicates"\xd9\x02\n\x12ProducerPredicates\x12V\n\torigin_id\x18\x01 \x01(\x0b\x32\x32.kentik.alerting.context.v202602.IdentityPredicateB\n\xa2\xd8\x02\x06OriginH\x00\x88\x01\x01\x12[\n\x0borigin_name\x18\x02 \x01(\x0b\x32\x30.kentik.alerting.context.v202602.StringPredicateB\x0f\xa2\xd8\x02\x0bOrigin NameH\x01\x88\x01\x01\x12^\n\rorigin_labels\x18\x03 \x01(\x0b\x32/.kentik.alerting.context.v202602.LabelPredicateB\x11\xa2\xd8\x02\rOrigin LabelsH\x02\x88\x01\x01\x42\x0c\n\n_origin_idB\x0e\n\x0c_origin_nameB\x10\n\x0e_origin_labels"\xdb\t\n\x11SubjectPredicates\x12V\n\tdevice_id\x18\x01 \x01(\x0b\x32\x32.kentik.alerting.context.v202602.IdentityPredicateB\n\xa2\xd8\x02\x06\x44\x65viceH\x00\x88\x01\x01\x12[\n\x0b\x64\x65vice_name\x18\x02 \x01(\x0b\x32\x30.kentik.alerting.context.v202602.StringPredicateB\x0f\xa2\xd8\x02\x0b\x44\x65vice NameH\x01\x88\x01\x01\x12^\n\rdevice_labels\x18\x03 \x01(\x0b\x32/.kentik.alerting.context.v202602.LabelPredicateB\x11\xa2\xd8\x02\rDevice LabelsH\x02\x88\x01\x01\x12R\n\x07site_id\x18\n \x01(\x0b\x32\x32.kentik.alerting.context.v202602.IdentityPredicateB\x08\xa2\xd8\x02\x04SiteH\x03\x88\x01\x01\x12W\n\tsite_name\x18\x0b \x01(\x0b\x32\x30.kentik.alerting.context.v202602.StringPredicateB\r\xa2\xd8\x02\tSite NameH\x04\x88\x01\x01\x12\\\n\x0cinterface_id\x18\x14 \x01(\x0b\x32\x32.kentik.alerting.context.v202602.IdentityPredicateB\r\xa2\xd8\x02\tInterfaceH\x05\x88\x01\x01\x12\x63\n\x0finterface_index\x18\x15 \x01(\x0b\x32\x30.kentik.alerting.context.v202602.StringPredicateB\x13\xa2\xd8\x02\x0fInterface IndexH\x06\x88\x01\x01\x12\x61\n\x0einterface_name\x18\x16 \x01(\x0b\x32\x30.kentik.alerting.context.v202602.StringPredicateB\x12\xa2\xd8\x02\x0eInterface NameH\x07\x88\x01\x01\x12o\n\x15interface_description\x18\x17 \x01(\x0b\x32\x30.kentik.alerting.context.v202602.StringPredicateB\x19\xa2\xd8\x02\x15Interface DescriptionH\x08\x88\x01\x01\x12U\n\nip_address\x18( \x01(\x0b\x32,.kentik.alerting.context.v202602.IpPredicateB\x0e\xa2\xd8\x02\nIP AddressH\t\x88\x01\x01\x12[\n\x0bmac_address\x18) \x01(\x0b\x32\x30.kentik.alerting.context.v202602.StringPredicateB\x0f\xa2\xd8\x02\x0bMAC AddressH\n\x88\x01\x01\x42\x0c\n\n_device_idB\x0e\n\x0c_device_nameB\x10\n\x0e_device_labelsB\n\n\x08_site_idB\x0c\n\n_site_nameB\x0f\n\r_interface_idB\x12\n\x10_interface_indexB\x11\n\x0f_interface_nameB\x18\n\x16_interface_descriptionB\r\n\x0b_ip_addressB\x0e\n\x0c_mac_address"\xc1\x01\n\x11IdentityPredicate\x12\x0b\n\x03not\x18\x01 \x01(\x08\x12\x1c\n\x06\x65quals\x18\x02 \x01(\tB\n\xa2\xd8\x02\x06\x45qualsH\x00\x12U\n\x02in\x18\x07 \x01(\x0b\x32?.kentik.alerting.context.v202602.IdentityPredicate.IdentityListB\x06\xa2\xd8\x02\x02InH\x00\x1a\x1e\n\x0cIdentityList\x12\x0e\n\x06values\x18\x01 \x03(\tB\n\n\x08operator"\xd3\x02\n\x0fStringPredicate\x12\x0b\n\x03not\x18\x01 \x01(\x08\x12\x1c\n\x06\x65quals\x18\x02 \x01(\tB\n\xa2\xd8\x02\x06\x45qualsH\x00\x12 \n\x08\x63ontains\x18\x03 \x01(\tB\x0c\xa2\xd8\x02\x08\x43ontainsH\x00\x12&\n\x0bstarts_with\x18\x04 \x01(\tB\x0f\xa2\xd8\x02\x0bStarts WithH\x00\x12"\n\tends_with\x18\x05 \x01(\tB\r\xa2\xd8\x02\tEnds WithH\x00\x12*\n\rmatches_regex\x18\x06 \x01(\tB\x11\xa2\xd8\x02\rMatches RegexH\x00\x12Q\n\x02in\x18\x07 \x01(\x0b\x32;.kentik.alerting.context.v202602.StringPredicate.StringListB\x06\xa2\xd8\x02\x02InH\x00\x1a\x1c\n\nStringList\x12\x0e\n\x06values\x18\x01 \x03(\tB\n\n\x08operator"\x9d\x02\n\x0eLabelPredicate\x12\x0b\n\x03not\x18\x01 \x01(\x08\x12\x1c\n\x06\x65quals\x18\x02 \x01(\tB\n\xa2\xd8\x02\x06\x45qualsH\x00\x12P\n\x02in\x18\x03 \x01(\x0b\x32:.kentik.alerting.context.v202602.LabelPredicate.StringListB\x06\xa2\xd8\x02\x02InH\x00\x12\x64\n\x0c\x63ontains_all\x18\x04 \x01(\x0b\x32:.kentik.alerting.context.v202602.LabelPredicate.StringListB\x10\xa2\xd8\x02\x0c\x43ontains AllH\x00\x1a\x1c\n\nStringList\x12\x0e\n\x06values\x18\x05 \x03(\tB\n\n\x08operator"\xa2\x01\n\x0cTagPredicate\x12\x46\n\x03key\x18\x01 \x01(\x0b\x32\x30.kentik.alerting.context.v202602.StringPredicateB\x07\xa2\xd8\x02\x03Key\x12J\n\x05value\x18\x02 \x01(\x0b\x32\x30.kentik.alerting.context.v202602.StringPredicateB\t\xa2\xd8\x02\x05Value"\xae\x02\n\x0bIpPredicate\x12\x0b\n\x03not\x18\x01 \x01(\x08\x12\x1c\n\x06\x65quals\x18\x02 \x01(\tB\n\xa2\xd8\x02\x06\x45qualsH\x00\x12M\n\x02in\x18\x03 \x01(\x0b\x32\x37.kentik.alerting.context.v202602.IpPredicate.StringListB\x06\xa2\xd8\x02\x02InH\x00\x12\x1c\n\x06within\x18\x04 \x01(\tB\n\xa2\xd8\x02\x06WithinH\x00\x12]\n\nwithin_any\x18\x05 \x01(\x0b\x32\x37.kentik.alerting.context.v202602.IpPredicate.StringListB\x0e\xa2\xd8\x02\nWithin AnyH\x00\x1a\x1c\n\nStringList\x12\x0e\n\x06values\x18\x01 \x03(\tB\n\n\x08operator*\xef\x01\n\x0cNetworkScope\x12\x1d\n\x19NETWORK_SCOPE_UNSPECIFIED\x10\x00\x12\x1e\n\x11NETWORK_SCOPE_ANY\x10\x01\x1a\x07\xaa\xd8\x02\x03\x41ny\x12 \n\x12NETWORK_SCOPE_ROOT\x10\x02\x1a\x08\xaa\xd8\x02\x04Root\x12$\n\x14NETWORK_SCOPE_SOURCE\x10\x03\x1a\n\xaa\xd8\x02\x06Source\x12.\n\x19NETWORK_SCOPE_DESTINATION\x10\x04\x1a\x0f\xaa\xd8\x02\x0b\x44\x65stination\x12(\n\x16NETWORK_SCOPE_ADJACENT\x10\x05\x1a\x0c\xaa\xd8\x02\x08\x41\x64jacentBLZJgithub.com/kentik/api-schema-public/gen/go/kentik/alerting/context/v202602b\x06proto3'
+    b'\n,kentik/alerting/context/v202602/filter.proto\x12\x1fkentik.alerting.context.v202602\x1a%kentik/core/v202303/annotations.proto\x1a.kentik/interface/v202108alpha1/interface.proto"\xa0\x02\n\rContextFilter\x12P\n\x0c\x63onjunctions\x18\x01 \x03(\x0b\x32:.kentik.alerting.context.v202602.ContextFilter.Conjunction\x1a\xbc\x01\n\x0b\x43onjunction\x12>\n\x07\x63lauses\x18\x01 \x03(\x0b\x32-.kentik.alerting.context.v202602.ScopedClause\x12U\n\x13producer_predicates\x18\x02 \x01(\x0b\x32\x33.kentik.alerting.context.v202602.ProducerPredicatesH\x00\x88\x01\x01\x42\x16\n\x14_producer_predicates"\xaf\x01\n\x0cScopedClause\x12W\n\rnetwork_scope\x18\x01 \x03(\x0e\x32-.kentik.alerting.context.v202602.NetworkScopeB\x11\xa2\xd8\x02\rNetwork Scope\x12\x46\n\npredicates\x18\x02 \x01(\x0b\x32\x32.kentik.alerting.context.v202602.SubjectPredicates"\xd9\x02\n\x12ProducerPredicates\x12V\n\torigin_id\x18\x01 \x01(\x0b\x32\x32.kentik.alerting.context.v202602.IdentityPredicateB\n\xa2\xd8\x02\x06OriginH\x00\x88\x01\x01\x12[\n\x0borigin_name\x18\x02 \x01(\x0b\x32\x30.kentik.alerting.context.v202602.StringPredicateB\x0f\xa2\xd8\x02\x0bOrigin NameH\x01\x88\x01\x01\x12^\n\rorigin_labels\x18\x03 \x01(\x0b\x32/.kentik.alerting.context.v202602.LabelPredicateB\x11\xa2\xd8\x02\rOrigin LabelsH\x02\x88\x01\x01\x42\x0c\n\n_origin_idB\x0e\n\x0c_origin_nameB\x10\n\x0e_origin_labels"\xd0\x0e\n\x11SubjectPredicates\x12V\n\tdevice_id\x18\x01 \x01(\x0b\x32\x32.kentik.alerting.context.v202602.IdentityPredicateB\n\xa2\xd8\x02\x06\x44\x65viceH\x00\x88\x01\x01\x12[\n\x0b\x64\x65vice_name\x18\x02 \x01(\x0b\x32\x30.kentik.alerting.context.v202602.StringPredicateB\x0f\xa2\xd8\x02\x0b\x44\x65vice NameH\x01\x88\x01\x01\x12^\n\rdevice_labels\x18\x03 \x01(\x0b\x32/.kentik.alerting.context.v202602.LabelPredicateB\x11\xa2\xd8\x02\rDevice LabelsH\x02\x88\x01\x01\x12S\n\x0b\x64\x65vice_tags\x18\x04 \x03(\x0b\x32-.kentik.alerting.context.v202602.TagPredicateB\x0f\xa2\xd8\x02\x0b\x44\x65vice Tags\x12R\n\x07site_id\x18\n \x01(\x0b\x32\x32.kentik.alerting.context.v202602.IdentityPredicateB\x08\xa2\xd8\x02\x04SiteH\x03\x88\x01\x01\x12W\n\tsite_name\x18\x0b \x01(\x0b\x32\x30.kentik.alerting.context.v202602.StringPredicateB\r\xa2\xd8\x02\tSite NameH\x04\x88\x01\x01\x12\\\n\x0cinterface_id\x18\x14 \x01(\x0b\x32\x32.kentik.alerting.context.v202602.IdentityPredicateB\r\xa2\xd8\x02\tInterfaceH\x05\x88\x01\x01\x12\x63\n\x0finterface_index\x18\x15 \x01(\x0b\x32\x30.kentik.alerting.context.v202602.StringPredicateB\x13\xa2\xd8\x02\x0fInterface IndexH\x06\x88\x01\x01\x12\x61\n\x0einterface_name\x18\x16 \x01(\x0b\x32\x30.kentik.alerting.context.v202602.StringPredicateB\x12\xa2\xd8\x02\x0eInterface NameH\x07\x88\x01\x01\x12o\n\x15interface_description\x18\x17 \x01(\x0b\x32\x30.kentik.alerting.context.v202602.StringPredicateB\x19\xa2\xd8\x02\x15Interface DescriptionH\x08\x88\x01\x01\x12\x85\x01\n\x1binterface_connectivity_type\x18\x18 \x01(\x0b\x32:.kentik.alerting.context.v202602.ConnectivityTypePredicateB\x1f\xa2\xd8\x02\x1bInterface Connectivity TypeH\t\x88\x01\x01\x12\x82\x01\n\x1ainterface_network_boundary\x18\x19 \x01(\x0b\x32\x39.kentik.alerting.context.v202602.NetworkBoundaryPredicateB\x1e\xa2\xd8\x02\x1aInterface Network BoundaryH\n\x88\x01\x01\x12i\n\x12interface_provider\x18\x1a \x01(\x0b\x32\x30.kentik.alerting.context.v202602.StringPredicateB\x16\xa2\xd8\x02\x12Interface ProviderH\x0b\x88\x01\x01\x12U\n\nip_address\x18( \x01(\x0b\x32,.kentik.alerting.context.v202602.IpPredicateB\x0e\xa2\xd8\x02\nIP AddressH\x0c\x88\x01\x01\x12[\n\x0bmac_address\x18) \x01(\x0b\x32\x30.kentik.alerting.context.v202602.StringPredicateB\x0f\xa2\xd8\x02\x0bMAC AddressH\r\x88\x01\x01\x12H\n\x03\x61sn\x18* \x01(\x0b\x32-.kentik.alerting.context.v202602.AsnPredicateB\x07\xa2\xd8\x02\x03\x41SNH\x0e\x88\x01\x01\x42\x0c\n\n_device_idB\x0e\n\x0c_device_nameB\x10\n\x0e_device_labelsB\n\n\x08_site_idB\x0c\n\n_site_nameB\x0f\n\r_interface_idB\x12\n\x10_interface_indexB\x11\n\x0f_interface_nameB\x18\n\x16_interface_descriptionB\x1e\n\x1c_interface_connectivity_typeB\x1d\n\x1b_interface_network_boundaryB\x15\n\x13_interface_providerB\r\n\x0b_ip_addressB\x0e\n\x0c_mac_addressB\x06\n\x04_asn"\xc1\x01\n\x11IdentityPredicate\x12\x0b\n\x03not\x18\x01 \x01(\x08\x12\x1c\n\x06\x65quals\x18\x02 \x01(\tB\n\xa2\xd8\x02\x06\x45qualsH\x00\x12U\n\x02in\x18\x07 \x01(\x0b\x32?.kentik.alerting.context.v202602.IdentityPredicate.IdentityListB\x06\xa2\xd8\x02\x02InH\x00\x1a\x1e\n\x0cIdentityList\x12\x0e\n\x06values\x18\x01 \x03(\tB\n\n\x08operator"\xd3\x02\n\x0fStringPredicate\x12\x0b\n\x03not\x18\x01 \x01(\x08\x12\x1c\n\x06\x65quals\x18\x02 \x01(\tB\n\xa2\xd8\x02\x06\x45qualsH\x00\x12 \n\x08\x63ontains\x18\x03 \x01(\tB\x0c\xa2\xd8\x02\x08\x43ontainsH\x00\x12&\n\x0bstarts_with\x18\x04 \x01(\tB\x0f\xa2\xd8\x02\x0bStarts WithH\x00\x12"\n\tends_with\x18\x05 \x01(\tB\r\xa2\xd8\x02\tEnds WithH\x00\x12*\n\rmatches_regex\x18\x06 \x01(\tB\x11\xa2\xd8\x02\rMatches RegexH\x00\x12Q\n\x02in\x18\x07 \x01(\x0b\x32;.kentik.alerting.context.v202602.StringPredicate.StringListB\x06\xa2\xd8\x02\x02InH\x00\x1a\x1c\n\nStringList\x12\x0e\n\x06values\x18\x01 \x03(\tB\n\n\x08operator"\x9d\x02\n\x0eLabelPredicate\x12\x0b\n\x03not\x18\x01 \x01(\x08\x12\x1c\n\x06\x65quals\x18\x02 \x01(\tB\n\xa2\xd8\x02\x06\x45qualsH\x00\x12P\n\x02in\x18\x03 \x01(\x0b\x32:.kentik.alerting.context.v202602.LabelPredicate.StringListB\x06\xa2\xd8\x02\x02InH\x00\x12\x64\n\x0c\x63ontains_all\x18\x04 \x01(\x0b\x32:.kentik.alerting.context.v202602.LabelPredicate.StringListB\x10\xa2\xd8\x02\x0c\x43ontains AllH\x00\x1a\x1c\n\nStringList\x12\x0e\n\x06values\x18\x05 \x03(\tB\n\n\x08operator"\xaf\x01\n\x0cTagPredicate\x12\x0b\n\x03not\x18\x03 \x01(\x08\x12\x46\n\x03key\x18\x01 \x01(\x0b\x32\x30.kentik.alerting.context.v202602.StringPredicateB\x07\xa2\xd8\x02\x03Key\x12J\n\x05value\x18\x02 \x01(\x0b\x32\x30.kentik.alerting.context.v202602.StringPredicateB\t\xa2\xd8\x02\x05Value"\xc5\x02\n\x19\x43onnectivityTypePredicate\x12\x0b\n\x03not\x18\x01 \x01(\x08\x12N\n\x06\x65quals\x18\x02 \x01(\x0e\x32\x30.kentik.interface.v202108alpha1.ConnectivityTypeB\n\xa2\xd8\x02\x06\x45qualsH\x00\x12\x65\n\x02in\x18\x03 \x01(\x0b\x32O.kentik.alerting.context.v202602.ConnectivityTypePredicate.ConnectivityTypeListB\x06\xa2\xd8\x02\x02InH\x00\x1aX\n\x14\x43onnectivityTypeList\x12@\n\x06values\x18\x01 \x03(\x0e\x32\x30.kentik.interface.v202108alpha1.ConnectivityTypeB\n\n\x08operator"\xbf\x02\n\x18NetworkBoundaryPredicate\x12\x0b\n\x03not\x18\x01 \x01(\x08\x12M\n\x06\x65quals\x18\x02 \x01(\x0e\x32/.kentik.interface.v202108alpha1.NetworkBoundaryB\n\xa2\xd8\x02\x06\x45qualsH\x00\x12\x63\n\x02in\x18\x03 \x01(\x0b\x32M.kentik.alerting.context.v202602.NetworkBoundaryPredicate.NetworkBoundaryListB\x06\xa2\xd8\x02\x02InH\x00\x1aV\n\x13NetworkBoundaryList\x12?\n\x06values\x18\x01 \x03(\x0e\x32/.kentik.interface.v202108alpha1.NetworkBoundaryB\n\n\x08operator"\xad\x01\n\x0c\x41snPredicate\x12\x0b\n\x03not\x18\x01 \x01(\x08\x12\x1c\n\x06\x65quals\x18\x02 \x01(\rB\n\xa2\xd8\x02\x06\x45qualsH\x00\x12K\n\x02in\x18\x03 \x01(\x0b\x32\x35.kentik.alerting.context.v202602.AsnPredicate.AsnListB\x06\xa2\xd8\x02\x02InH\x00\x1a\x19\n\x07\x41snList\x12\x0e\n\x06values\x18\x01 \x03(\rB\n\n\x08operator"\xae\x02\n\x0bIpPredicate\x12\x0b\n\x03not\x18\x01 \x01(\x08\x12\x1c\n\x06\x65quals\x18\x02 \x01(\tB\n\xa2\xd8\x02\x06\x45qualsH\x00\x12M\n\x02in\x18\x03 \x01(\x0b\x32\x37.kentik.alerting.context.v202602.IpPredicate.StringListB\x06\xa2\xd8\x02\x02InH\x00\x12\x1c\n\x06within\x18\x04 \x01(\tB\n\xa2\xd8\x02\x06WithinH\x00\x12]\n\nwithin_any\x18\x05 \x01(\x0b\x32\x37.kentik.alerting.context.v202602.IpPredicate.StringListB\x0e\xa2\xd8\x02\nWithin AnyH\x00\x1a\x1c\n\nStringList\x12\x0e\n\x06values\x18\x01 \x03(\tB\n\n\x08operator*\xef\x01\n\x0cNetworkScope\x12\x1d\n\x19NETWORK_SCOPE_UNSPECIFIED\x10\x00\x12\x1e\n\x11NETWORK_SCOPE_ANY\x10\x01\x1a\x07\xaa\xd8\x02\x03\x41ny\x12 \n\x12NETWORK_SCOPE_ROOT\x10\x02\x1a\x08\xaa\xd8\x02\x04Root\x12$\n\x14NETWORK_SCOPE_SOURCE\x10\x03\x1a\n\xaa\xd8\x02\x06Source\x12.\n\x19NETWORK_SCOPE_DESTINATION\x10\x04\x1a\x0f\xaa\xd8\x02\x0b\x44\x65stination\x12(\n\x16NETWORK_SCOPE_ADJACENT\x10\x05\x1a\x0c\xaa\xd8\x02\x08\x41\x64jacentBLZJgithub.com/kentik/api-schema-public/gen/go/kentik/alerting/context/v202602b\x06proto3'
 )
 
 _globals = globals()
@@ -110,6 +110,10 @@ if not _descriptor._USE_C_DESCRIPTORS:
     _globals["_SUBJECTPREDICATES"].fields_by_name[
         "device_labels"
     ]._serialized_options = b"\242\330\002\rDevice Labels"
+    _globals["_SUBJECTPREDICATES"].fields_by_name["device_tags"]._loaded_options = None
+    _globals["_SUBJECTPREDICATES"].fields_by_name[
+        "device_tags"
+    ]._serialized_options = b"\242\330\002\013Device Tags"
     _globals["_SUBJECTPREDICATES"].fields_by_name["site_id"]._loaded_options = None
     _globals["_SUBJECTPREDICATES"].fields_by_name[
         "site_id"
@@ -140,6 +144,24 @@ if not _descriptor._USE_C_DESCRIPTORS:
     _globals["_SUBJECTPREDICATES"].fields_by_name[
         "interface_description"
     ]._serialized_options = b"\242\330\002\025Interface Description"
+    _globals["_SUBJECTPREDICATES"].fields_by_name[
+        "interface_connectivity_type"
+    ]._loaded_options = None
+    _globals["_SUBJECTPREDICATES"].fields_by_name[
+        "interface_connectivity_type"
+    ]._serialized_options = b"\242\330\002\033Interface Connectivity Type"
+    _globals["_SUBJECTPREDICATES"].fields_by_name[
+        "interface_network_boundary"
+    ]._loaded_options = None
+    _globals["_SUBJECTPREDICATES"].fields_by_name[
+        "interface_network_boundary"
+    ]._serialized_options = b"\242\330\002\032Interface Network Boundary"
+    _globals["_SUBJECTPREDICATES"].fields_by_name[
+        "interface_provider"
+    ]._loaded_options = None
+    _globals["_SUBJECTPREDICATES"].fields_by_name[
+        "interface_provider"
+    ]._serialized_options = b"\242\330\002\022Interface Provider"
     _globals["_SUBJECTPREDICATES"].fields_by_name["ip_address"]._loaded_options = None
     _globals["_SUBJECTPREDICATES"].fields_by_name[
         "ip_address"
@@ -148,6 +170,10 @@ if not _descriptor._USE_C_DESCRIPTORS:
     _globals["_SUBJECTPREDICATES"].fields_by_name[
         "mac_address"
     ]._serialized_options = b"\242\330\002\013MAC Address"
+    _globals["_SUBJECTPREDICATES"].fields_by_name["asn"]._loaded_options = None
+    _globals["_SUBJECTPREDICATES"].fields_by_name[
+        "asn"
+    ]._serialized_options = b"\242\330\002\003ASN"
     _globals["_IDENTITYPREDICATE"].fields_by_name["equals"]._loaded_options = None
     _globals["_IDENTITYPREDICATE"].fields_by_name[
         "equals"
@@ -200,6 +226,34 @@ if not _descriptor._USE_C_DESCRIPTORS:
     _globals["_TAGPREDICATE"].fields_by_name[
         "value"
     ]._serialized_options = b"\242\330\002\005Value"
+    _globals["_CONNECTIVITYTYPEPREDICATE"].fields_by_name[
+        "equals"
+    ]._loaded_options = None
+    _globals["_CONNECTIVITYTYPEPREDICATE"].fields_by_name[
+        "equals"
+    ]._serialized_options = b"\242\330\002\006Equals"
+    _globals["_CONNECTIVITYTYPEPREDICATE"].fields_by_name["in"]._loaded_options = None
+    _globals["_CONNECTIVITYTYPEPREDICATE"].fields_by_name[
+        "in"
+    ]._serialized_options = b"\242\330\002\002In"
+    _globals["_NETWORKBOUNDARYPREDICATE"].fields_by_name[
+        "equals"
+    ]._loaded_options = None
+    _globals["_NETWORKBOUNDARYPREDICATE"].fields_by_name[
+        "equals"
+    ]._serialized_options = b"\242\330\002\006Equals"
+    _globals["_NETWORKBOUNDARYPREDICATE"].fields_by_name["in"]._loaded_options = None
+    _globals["_NETWORKBOUNDARYPREDICATE"].fields_by_name[
+        "in"
+    ]._serialized_options = b"\242\330\002\002In"
+    _globals["_ASNPREDICATE"].fields_by_name["equals"]._loaded_options = None
+    _globals["_ASNPREDICATE"].fields_by_name[
+        "equals"
+    ]._serialized_options = b"\242\330\002\006Equals"
+    _globals["_ASNPREDICATE"].fields_by_name["in"]._loaded_options = None
+    _globals["_ASNPREDICATE"].fields_by_name[
+        "in"
+    ]._serialized_options = b"\242\330\002\002In"
     _globals["_IPPREDICATE"].fields_by_name["equals"]._loaded_options = None
     _globals["_IPPREDICATE"].fields_by_name[
         "equals"
@@ -216,8 +270,8 @@ if not _descriptor._USE_C_DESCRIPTORS:
     _globals["_IPPREDICATE"].fields_by_name[
         "within_any"
     ]._serialized_options = b"\242\330\002\nWithin Any"
-    _globals["_NETWORKSCOPE"]._serialized_start = 3528
-    _globals["_NETWORKSCOPE"]._serialized_end = 3767
+    _globals["_NETWORKSCOPE"]._serialized_start = 4996
+    _globals["_NETWORKSCOPE"]._serialized_end = 5235
     _globals["_CONTEXTFILTER"]._serialized_start = 169
     _globals["_CONTEXTFILTER"]._serialized_end = 457
     _globals["_CONTEXTFILTER_CONJUNCTION"]._serialized_start = 269
@@ -227,23 +281,35 @@ if not _descriptor._USE_C_DESCRIPTORS:
     _globals["_PRODUCERPREDICATES"]._serialized_start = 638
     _globals["_PRODUCERPREDICATES"]._serialized_end = 983
     _globals["_SUBJECTPREDICATES"]._serialized_start = 986
-    _globals["_SUBJECTPREDICATES"]._serialized_end = 2229
-    _globals["_IDENTITYPREDICATE"]._serialized_start = 2232
-    _globals["_IDENTITYPREDICATE"]._serialized_end = 2425
-    _globals["_IDENTITYPREDICATE_IDENTITYLIST"]._serialized_start = 2383
-    _globals["_IDENTITYPREDICATE_IDENTITYLIST"]._serialized_end = 2413
-    _globals["_STRINGPREDICATE"]._serialized_start = 2428
-    _globals["_STRINGPREDICATE"]._serialized_end = 2767
-    _globals["_STRINGPREDICATE_STRINGLIST"]._serialized_start = 2727
-    _globals["_STRINGPREDICATE_STRINGLIST"]._serialized_end = 2755
-    _globals["_LABELPREDICATE"]._serialized_start = 2770
-    _globals["_LABELPREDICATE"]._serialized_end = 3055
-    _globals["_LABELPREDICATE_STRINGLIST"]._serialized_start = 3015
-    _globals["_LABELPREDICATE_STRINGLIST"]._serialized_end = 3043
-    _globals["_TAGPREDICATE"]._serialized_start = 3058
-    _globals["_TAGPREDICATE"]._serialized_end = 3220
-    _globals["_IPPREDICATE"]._serialized_start = 3223
-    _globals["_IPPREDICATE"]._serialized_end = 3525
-    _globals["_IPPREDICATE_STRINGLIST"]._serialized_start = 2727
-    _globals["_IPPREDICATE_STRINGLIST"]._serialized_end = 2755
+    _globals["_SUBJECTPREDICATES"]._serialized_end = 2858
+    _globals["_IDENTITYPREDICATE"]._serialized_start = 2861
+    _globals["_IDENTITYPREDICATE"]._serialized_end = 3054
+    _globals["_IDENTITYPREDICATE_IDENTITYLIST"]._serialized_start = 3012
+    _globals["_IDENTITYPREDICATE_IDENTITYLIST"]._serialized_end = 3042
+    _globals["_STRINGPREDICATE"]._serialized_start = 3057
+    _globals["_STRINGPREDICATE"]._serialized_end = 3396
+    _globals["_STRINGPREDICATE_STRINGLIST"]._serialized_start = 3356
+    _globals["_STRINGPREDICATE_STRINGLIST"]._serialized_end = 3384
+    _globals["_LABELPREDICATE"]._serialized_start = 3399
+    _globals["_LABELPREDICATE"]._serialized_end = 3684
+    _globals["_LABELPREDICATE_STRINGLIST"]._serialized_start = 3644
+    _globals["_LABELPREDICATE_STRINGLIST"]._serialized_end = 3672
+    _globals["_TAGPREDICATE"]._serialized_start = 3687
+    _globals["_TAGPREDICATE"]._serialized_end = 3862
+    _globals["_CONNECTIVITYTYPEPREDICATE"]._serialized_start = 3865
+    _globals["_CONNECTIVITYTYPEPREDICATE"]._serialized_end = 4190
+    _globals["_CONNECTIVITYTYPEPREDICATE_CONNECTIVITYTYPELIST"]._serialized_start = 4090
+    _globals["_CONNECTIVITYTYPEPREDICATE_CONNECTIVITYTYPELIST"]._serialized_end = 4178
+    _globals["_NETWORKBOUNDARYPREDICATE"]._serialized_start = 4193
+    _globals["_NETWORKBOUNDARYPREDICATE"]._serialized_end = 4512
+    _globals["_NETWORKBOUNDARYPREDICATE_NETWORKBOUNDARYLIST"]._serialized_start = 4414
+    _globals["_NETWORKBOUNDARYPREDICATE_NETWORKBOUNDARYLIST"]._serialized_end = 4500
+    _globals["_ASNPREDICATE"]._serialized_start = 4515
+    _globals["_ASNPREDICATE"]._serialized_end = 4688
+    _globals["_ASNPREDICATE_ASNLIST"]._serialized_start = 4651
+    _globals["_ASNPREDICATE_ASNLIST"]._serialized_end = 4676
+    _globals["_IPPREDICATE"]._serialized_start = 4691
+    _globals["_IPPREDICATE"]._serialized_end = 4993
+    _globals["_IPPREDICATE_STRINGLIST"]._serialized_start = 3356
+    _globals["_IPPREDICATE_STRINGLIST"]._serialized_end = 3384
 # @@protoc_insertion_point(module_scope)
