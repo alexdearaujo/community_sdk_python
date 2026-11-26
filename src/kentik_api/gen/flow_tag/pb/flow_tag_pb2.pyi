@@ -263,12 +263,10 @@ class CreateFlowTagResponse(_message.Message):
     ) -> None: ...
 
 class UpdateFlowTagRequest(_message.Message):
-    __slots__ = ("flow_tag",)
-    FLOW_TAG_FIELD_NUMBER: _ClassVar[int]
-    flow_tag: FlowTag
-    def __init__(
-        self, flow_tag: _Optional[_Union[FlowTag, _Mapping]] = ...
-    ) -> None: ...
+    __slots__ = ("tag",)
+    TAG_FIELD_NUMBER: _ClassVar[int]
+    tag: FlowTag
+    def __init__(self, tag: _Optional[_Union[FlowTag, _Mapping]] = ...) -> None: ...
 
 class UpdateFlowTagResponse(_message.Message):
     __slots__ = ("flow_tag",)

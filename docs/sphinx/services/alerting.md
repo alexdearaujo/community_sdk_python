@@ -3188,7 +3188,7 @@ response = client.alerting.suppression_delete(
 ## Data Models
 
 <details>
-<summary>Model relationships (30 of 203 models)</summary>
+<summary>Model relationships (30 of 212 models)</summary>
 
 Each arrow points from a model to a model that one of its fields holds. The label names the field.
 
@@ -3405,6 +3405,14 @@ classDiagram
 ```
 
 ```{eval-rst}
+.. autopydantic_model:: kentik_api.gen.alerting.models.AsnPredicate
+```
+
+```{eval-rst}
+.. autopydantic_model:: kentik_api.gen.alerting.models.AsnPredicateAsnList
+```
+
+```{eval-rst}
 .. autopydantic_model:: kentik_api.gen.alerting.models.AttributeFilter
 ```
 
@@ -3453,6 +3461,19 @@ classDiagram
 
 ```{eval-rst}
 .. autopydantic_model:: kentik_api.gen.alerting.models.ConditionsTopKeysCondition
+```
+
+```{eval-rst}
+.. autoclass:: kentik_api.gen.alerting.models.ConnectivityType
+   :members:
+```
+
+```{eval-rst}
+.. autopydantic_model:: kentik_api.gen.alerting.models.ConnectivityTypePredicate
+```
+
+```{eval-rst}
+.. autopydantic_model:: kentik_api.gen.alerting.models.ConnectivityTypePredicateConnectivityTypeList
 ```
 
 ```{eval-rst}
@@ -3727,6 +3748,19 @@ classDiagram
 
 ```{eval-rst}
 .. autopydantic_model:: kentik_api.gen.alerting.models.MultiAttributeFilter
+```
+
+```{eval-rst}
+.. autoclass:: kentik_api.gen.alerting.models.NetworkBoundary
+   :members:
+```
+
+```{eval-rst}
+.. autopydantic_model:: kentik_api.gen.alerting.models.NetworkBoundaryPredicate
+```
+
+```{eval-rst}
+.. autopydantic_model:: kentik_api.gen.alerting.models.NetworkBoundaryPredicateNetworkBoundaryList
 ```
 
 ```{eval-rst}
@@ -4047,6 +4081,10 @@ classDiagram
 
 ```{eval-rst}
 .. autopydantic_model:: kentik_api.gen.alerting.models.TCPFlagsPredicateGroup
+```
+
+```{eval-rst}
+.. autopydantic_model:: kentik_api.gen.alerting.models.TagPredicate
 ```
 
 ```{eval-rst}

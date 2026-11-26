@@ -223,7 +223,7 @@ response = client.flow_tag.create(
 
 ---
 
-### `GET` `/flow_tag/v202404alpha1/tag/{flowTag.id}`
+### `GET` `/flow_tag/v202404alpha1/tag/{id}`
 
 Get flow tag configuration.
 
@@ -238,8 +238,8 @@ sequenceDiagram
     participant W@{ "type": "boundary" } as client.flow_tag
     participant API as Kentik REST API
 
-    C->>+W: get(flowTagid="flowTagid-example")
-    W->>+API: GET /flow_tag/v202404alpha1/tag/{flowTag.id}
+    C->>+W: get(id="id-example")
+    W->>+API: GET /flow_tag/v202404alpha1/tag/{id}
     alt success
         API-->>W: GetFlowTagResponse (JSON)
         W-->>C: GetFlowTagResponse
@@ -263,7 +263,7 @@ sequenceDiagram
     participant R@{ "type": "control" } as grpc_runtime
     participant API as Kentik gRPC API
 
-    C->>+W: get(flowTagid="flowTagid-example")
+    C->>+W: get(id="id-example")
     W->>+R: build_grpc_request(GetFlowTagRequest, arguments)
     R->>+API: FlowTagService/GetFlowTag (gRPC/TLS)
     alt success
@@ -283,7 +283,7 @@ sequenceDiagram
 
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
-| `flowTagid` | path | `string` | Yes |
+| `id` | path | `string` | Yes |
 
 #### Responses
 
@@ -300,13 +300,13 @@ from kentik_api.client import KentikAPI
 # Both transports work: protocol="rest" (default) or protocol="grpc".
 client = KentikAPI(protocol="rest")  # loads KENTIK_EMAIL/KENTIK_API_TOKEN from .env
 response = client.flow_tag.get(
-    flowTagid="flowTagid-example",
+    id="id-example",
 )
 ```
 
 ---
 
-### `PUT` `/flow_tag/v202404alpha1/tag/{flowTag.id}`
+### `PUT` `/flow_tag/v202404alpha1/tag/{id}`
 
 Update flow tag configuration.
 
@@ -321,8 +321,8 @@ sequenceDiagram
     participant W@{ "type": "boundary" } as client.flow_tag
     participant API as Kentik REST API
 
-    C->>+W: update(flowTagid="flowTagid-example", data=FlowTagServiceUpdateFlowTagBody(...))
-    W->>+API: PUT /flow_tag/v202404alpha1/tag/{flowTag.id}
+    C->>+W: update(id="id-example", data=FlowTagServiceUpdateFlowTagBody(...))
+    W->>+API: PUT /flow_tag/v202404alpha1/tag/{id}
     alt success
         API-->>W: UpdateFlowTagResponse (JSON)
         W-->>C: UpdateFlowTagResponse
@@ -346,7 +346,7 @@ sequenceDiagram
     participant R@{ "type": "control" } as grpc_runtime
     participant API as Kentik gRPC API
 
-    C->>+W: update(flowTagid="flowTagid-example", data=FlowTagServiceUpdateFlowTagBody(...))
+    C->>+W: update(id="id-example", data=FlowTagServiceUpdateFlowTagBody(...))
     W->>+R: build_grpc_request(UpdateFlowTagRequest, arguments)
     R->>+API: FlowTagService/UpdateFlowTag (gRPC/TLS)
     alt success
@@ -366,7 +366,7 @@ sequenceDiagram
 
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
-| `flowTagid` | path | `string` | Yes |
+| `id` | path | `string` | Yes |
 | `data` | body | `FlowTagServiceUpdateFlowTagBody` | Yes |
 
 #### Responses
@@ -385,14 +385,14 @@ from kentik_api.gen.flow_tag.models import FlowTagServiceUpdateFlowTagBody
 # Both transports work: protocol="rest" (default) or protocol="grpc".
 client = KentikAPI(protocol="rest")  # loads KENTIK_EMAIL/KENTIK_API_TOKEN from .env
 response = client.flow_tag.update(
-    flowTagid="flowTagid-example",
+    id="id-example",
     data=FlowTagServiceUpdateFlowTagBody(...),
 )
 ```
 
 ---
 
-### `DELETE` `/flow_tag/v202404alpha1/tag/{flowTag.id}`
+### `DELETE` `/flow_tag/v202404alpha1/tag/{id}`
 
 Delete flow tag configuration.
 
@@ -407,8 +407,8 @@ sequenceDiagram
     participant W@{ "type": "boundary" } as client.flow_tag
     participant API as Kentik REST API
 
-    C->>+W: delete(flowTagid="flowTagid-example")
-    W->>+API: DELETE /flow_tag/v202404alpha1/tag/{flowTag.id}
+    C->>+W: delete(id="id-example")
+    W->>+API: DELETE /flow_tag/v202404alpha1/tag/{id}
     alt success
         API-->>W: DeleteFlowTagResponse (JSON)
         W-->>C: DeleteFlowTagResponse
@@ -432,7 +432,7 @@ sequenceDiagram
     participant R@{ "type": "control" } as grpc_runtime
     participant API as Kentik gRPC API
 
-    C->>+W: delete(flowTagid="flowTagid-example")
+    C->>+W: delete(id="id-example")
     W->>+R: build_grpc_request(DeleteFlowTagRequest, arguments)
     R->>+API: FlowTagService/DeleteFlowTag (gRPC/TLS)
     alt success
@@ -452,7 +452,7 @@ sequenceDiagram
 
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
-| `flowTagid` | path | `string` | Yes |
+| `id` | path | `string` | Yes |
 
 #### Responses
 
@@ -469,7 +469,7 @@ from kentik_api.client import KentikAPI
 # Both transports work: protocol="rest" (default) or protocol="grpc".
 client = KentikAPI(protocol="rest")  # loads KENTIK_EMAIL/KENTIK_API_TOKEN from .env
 response = client.flow_tag.delete(
-    flowTagid="flowTagid-example",
+    id="id-example",
 )
 ```
 

@@ -110,7 +110,7 @@ def CreateFlowTag(
 
 
 def GetFlowTag(
-    api_config_override: Optional[APIConfig] = None, *, flowTagid: str
+    api_config_override: Optional[APIConfig] = None, *, id: str
 ) -> GetFlowTagResponse:
     """
     Get flow tag configuration.
@@ -123,8 +123,8 @@ def GetFlowTag(
 
     body = request_json(
         method="get",
-        path=f"/flow_tag/v202404alpha1/tag/{path_segment(flowTagid)}",
-        path_template="/flow_tag/v202404alpha1/tag/{flowTag.id}",
+        path=f"/flow_tag/v202404alpha1/tag/{path_segment(id)}",
+        path_template="/flow_tag/v202404alpha1/tag/{id}",
         api_config_override=api_config_override,
         query_params=query_params,
         header_params=header_params,
@@ -138,14 +138,14 @@ def GetFlowTag(
         body,
         operation_name="GetFlowTag",
         method="get",
-        path="/flow_tag/v202404alpha1/tag/{flowTag.id}",
+        path="/flow_tag/v202404alpha1/tag/{id}",
     )
 
 
 def UpdateFlowTag(
     api_config_override: Optional[APIConfig] = None,
     *,
-    flowTagid: str,
+    id: str,
     data: FlowTagServiceUpdateFlowTagBody,
 ) -> UpdateFlowTagResponse:
     """
@@ -159,15 +159,11 @@ def UpdateFlowTag(
 
     body = request_json(
         method="put",
-        path=f"/flow_tag/v202404alpha1/tag/{path_segment(flowTagid)}",
-        path_template="/flow_tag/v202404alpha1/tag/{flowTag.id}",
+        path=f"/flow_tag/v202404alpha1/tag/{path_segment(id)}",
+        path_template="/flow_tag/v202404alpha1/tag/{id}",
         api_config_override=api_config_override,
         query_params=query_params,
-        # Upstream REST drops this camelCase key: AGENTS.md, Upstream workarounds.
-        json_body={
-            {"flowTag": "flow_tag"}.get(key, key): value
-            for key, value in data.model_dump(by_alias=True, exclude_unset=True).items()
-        },
+        json_body=data.model_dump(by_alias=True, exclude_unset=True),
         header_params=header_params,
         expected_status=200,
         operation_name="UpdateFlowTag",
@@ -179,12 +175,12 @@ def UpdateFlowTag(
         body,
         operation_name="UpdateFlowTag",
         method="put",
-        path="/flow_tag/v202404alpha1/tag/{flowTag.id}",
+        path="/flow_tag/v202404alpha1/tag/{id}",
     )
 
 
 def DeleteFlowTag(
-    api_config_override: Optional[APIConfig] = None, *, flowTagid: str
+    api_config_override: Optional[APIConfig] = None, *, id: str
 ) -> DeleteFlowTagResponse:
     """
     Delete flow tag configuration.
@@ -197,8 +193,8 @@ def DeleteFlowTag(
 
     body = request_json(
         method="delete",
-        path=f"/flow_tag/v202404alpha1/tag/{path_segment(flowTagid)}",
-        path_template="/flow_tag/v202404alpha1/tag/{flowTag.id}",
+        path=f"/flow_tag/v202404alpha1/tag/{path_segment(id)}",
+        path_template="/flow_tag/v202404alpha1/tag/{id}",
         api_config_override=api_config_override,
         query_params=query_params,
         header_params=header_params,
@@ -212,5 +208,5 @@ def DeleteFlowTag(
         body,
         operation_name="DeleteFlowTag",
         method="delete",
-        path="/flow_tag/v202404alpha1/tag/{flowTag.id}",
+        path="/flow_tag/v202404alpha1/tag/{id}",
     )

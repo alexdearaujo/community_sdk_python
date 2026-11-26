@@ -13,6 +13,6 @@ class FlowTagServiceUpdateFlowTagBody(BaseModel):
 
     model_config = {"populate_by_name": True, "validate_assignment": True}
 
-    flowTag: Optional[Dict[str, Any]] = Field(
-        validation_alias="flowTag", default=None, description="FlowTag"
+    tag: Optional[Dict[str, Any]] = Field(
+        validation_alias="tag", default=None, description="FlowTag"
     )
