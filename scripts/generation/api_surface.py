@@ -798,8 +798,8 @@ def render_regeneration_alert(
 ) -> str:
     """Tells whoever ran `uv run poe generate` what changed and what they must do next.
 
-    Release notes are not written here: they are cut at release time from the
-    committed record, so this only says the CHANGELOG needs the change.
+    This only reports the change. `follow_up.run()` writes the CHANGELOG block and
+    runs the gates.
     """
     if before is None:
         return (
@@ -825,14 +825,9 @@ def render_regeneration_alert(
             _RULE,
             render_markdown(delta, since="HEAD").rstrip(),
             _RULE,
-            "Before you commit this regeneration, update the release notes:",
-            "  1. Describe each change above in CHANGELOG.md, under ## Unreleased.",
-            "     Name every breaking change exactly as listed above.",
-            "  2. uv run poe check-changelog --since HEAD   # fails if one is not named",
-            "  3. uv run poe release-notes --since HEAD     # preview what the release lists",
-            "  4. Commit api_surface.json, the regenerated code, and CHANGELOG.md.",
-            'Steps: "Update the release notes after every regeneration" in',
-            "docs/sphinx/guides/generation.md.",
+            "The follow-up steps run next: the CHANGELOG.md block, lint, the",
+            "changelog check, the docs build, the tests, the type check, and the",
+            "impact report. Review the result, then commit it.",
             _RULE,
             "",
         ]

@@ -554,8 +554,7 @@ def test_regeneration_alert_lists_changes_and_next_steps():
 
     assert "API SURFACE CHANGED since HEAD: 1 BREAKING change" in alert
     assert "`kmeta`: field removed, `Config.vaultId`" in alert
-    assert "uv run poe check-changelog --since HEAD" in alert
-    assert "uv run poe release-notes --since HEAD" in alert
+    assert "follow-up steps run next" in alert
 
 
 def test_regeneration_alert_is_quiet_when_nothing_changed():

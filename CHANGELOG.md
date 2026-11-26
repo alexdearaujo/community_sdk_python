@@ -1,4 +1,4 @@
-<!-- HAND-WRITTEN: not modified by [`uv run poe generate`](pyproject.toml). Edit directly. -->
+<!-- HAND-WRITTEN: `uv run poe generate` rewrites only the kentik-gen:surface-changes block. Edit the rest directly. -->
 
 # Changelog
 
@@ -16,9 +16,10 @@ Each release appends that list to its GitHub release notes. A pull request
 whose surface change can break a caller (a removed or retyped field, for
 example) fails `uv run poe check-changelog` until this file names the change.
 
-`uv run poe generate` does not edit this file. When a regeneration ends with
-`⚠️ API SURFACE CHANGED`, add an entry here for each listed change before you
-commit. See "Update the release notes after every regeneration" in
+A regeneration that changes the API surface writes a generated block at the top
+of the Unreleased section, between `kentik-gen:surface-changes` markers. Each run
+replaces that block, so edit around it, never inside it. See "Follow-up steps
+after a regeneration" in
 [the generation guide](docs/sphinx/guides/generation.md).
 
 ## Unreleased

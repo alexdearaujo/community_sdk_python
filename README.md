@@ -218,10 +218,10 @@ See [`scripts/README.md`](scripts/README.md) for generator internals and
 [`docs/sphinx/guides/generation.md`](docs/sphinx/guides/generation.md) for the full workflow.
 
 > [!WARNING]
-> `uv run poe generate` does not write release notes. If the run ends with
-> `⚠️ API SURFACE CHANGED`, update [`CHANGELOG.md`](CHANGELOG.md) and run
-> `uv run poe check-changelog --since HEAD` before you commit. The steps are in
-> [Update the release notes after every regeneration](docs/sphinx/guides/generation.md#update-the-release-notes-after-every-regeneration).
+> If the run ends with `⚠️ API SURFACE CHANGED`, it has already written a
+> generated block in [`CHANGELOG.md`](CHANGELOG.md) and run the follow-up gates.
+> The steps are in
+> [Follow-up steps after a regeneration](docs/sphinx/guides/generation.md#follow-up-steps-after-a-regeneration).
 
 ### Testing
 

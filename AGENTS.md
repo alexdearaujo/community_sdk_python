@@ -619,14 +619,15 @@ Mocked/offline layers (no network, safe to run anywhere, part of
   PR:
   1. Regenerate: `uv run poe generate --local`.
   2. Read the message at the end of the run. If it says `⚠️ API SURFACE
-     CHANGED`, write a `CHANGELOG.md` Unreleased entry for each listed
-     change, naming each breaking change exactly as the alert does. Then
-     run `uv run poe check-changelog --since HEAD`. `uv run poe generate` never writes
-     release notes or `CHANGELOG.md` itself. Skipping this step fails the
-     `changelog` CI job. See "Update the release notes after every
-     regeneration" in `docs/sphinx/guides/generation.md`.
-  3. Run the relevant focused suite.
-  4. Run `uv run poe test`.
+     CHANGED`, the run has already written the generated
+     `kentik-gen:surface-changes` block in `CHANGELOG.md`'s Unreleased
+     section (it replaces the block on every run, so never hand-edit
+     inside it) and run lint, `check-changelog`, `docs-build`, `test`,
+     `typecheck`, and `impact-report` (`follow_up.py`). It never commits.
+     Logs: `reports/follow-up/<step>.log`. A failed step exits 1 and keeps
+     the regenerated files. See "Follow-up steps after a regeneration" in
+     `docs/sphinx/guides/generation.md`.
+  3. Run the relevant focused suite if a step failed.
 
   CI also runs these gates on every pull request. Run them locally
   first:
