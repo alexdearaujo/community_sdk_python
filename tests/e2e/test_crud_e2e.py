@@ -202,15 +202,15 @@ def test_flow_tag_lifecycle(
     id = ledger.created("flow_tag", created.flowTag.id, name)
 
     any_client.flow_tag.update(
-        flowTagid=ledger.owned("flow_tag", id),
+        id=ledger.owned("flow_tag", id),
         data=FlowTagServiceUpdateFlowTagBody(
-            flowTag={
+            tag={
                 "name": name,
                 "ip": {"addresses": ["192.0.2.1/32", "192.0.2.2/32"]},
             }
         ),
     )
-    got = any_client.flow_tag.get(flowTagid=id).flowTag
+    got = any_client.flow_tag.get(id=id).flowTag
     assert got is not None
     assert got.ip is not None
     assert sorted(got.ip.addresses or []) == ["192.0.2.1/32", "192.0.2.2/32"]

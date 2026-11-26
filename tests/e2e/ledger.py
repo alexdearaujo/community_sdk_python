@@ -76,9 +76,9 @@ KINDS: dict[str, Kind] = {
         lambda c, id: c.as_group.delete(asGroupid=id),
     ),
     "flow_tag": Kind(
-        lambda c, id: c.flow_tag.get(flowTagid=id).flowTag,
+        lambda c, id: c.flow_tag.get(id=id).flowTag,
         "name",
-        lambda c, id: c.flow_tag.delete(flowTagid=id),
+        lambda c, id: c.flow_tag.delete(id=id),
     ),
     "saved_filter": Kind(
         lambda c, id: c.saved_filter.get(id=id).filter,

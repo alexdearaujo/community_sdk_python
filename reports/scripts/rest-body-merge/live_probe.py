@@ -202,18 +202,15 @@ def label_control(rest: KentikAPI, ledger: Ledger) -> None:
 
 def missing_id(rest: KentikAPI, grpc: KentikAPI) -> None:
     print(f"\nC1. flow_tag UpdateFlowTag with id {MISSING_ID} (no object exists)")
-    if (
-        outcome("REST GET first", lambda: rest.flow_tag.get(flowTagid=MISSING_ID))
-        is not None
-    ):
+    if outcome("REST GET first", lambda: rest.flow_tag.get(id=MISSING_ID)) is not None:
         print("  id exists, skipped")
     else:
         path = f"/flow_tag/v202404alpha1/tag/{MISSING_ID}"
         body = {"name": "sdk-e2e-test-probe", "ip": {"addresses": ["192.0.2.1/32"]}}
         outcome(
-            "REST SDK, body {flowTag: {...}}",
+            "REST SDK, body {tag: {...}}",
             lambda: rest.flow_tag.update(
-                flowTagid=MISSING_ID, data=FlowTagServiceUpdateFlowTagBody(flowTag=body)
+                id=MISSING_ID, data=FlowTagServiceUpdateFlowTagBody(tag=body)
             ),
         )
         outcome(
@@ -223,7 +220,7 @@ def missing_id(rest: KentikAPI, grpc: KentikAPI) -> None:
         outcome(
             "gRPC SDK",
             lambda: grpc.flow_tag.update(
-                flowTagid=MISSING_ID, data=FlowTagServiceUpdateFlowTagBody(flowTag=body)
+                id=MISSING_ID, data=FlowTagServiceUpdateFlowTagBody(tag=body)
             ),
         )
 
